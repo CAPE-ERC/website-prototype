@@ -80,6 +80,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
   letter-spacing: -0.01em;
 }
+h1, h2 { font-weight: 700; }
 
 p { margin: 0 0 1em; max-width: 62ch; }
 p.wide { max-width: none; }
@@ -200,10 +201,10 @@ nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.92rem;
-  padding: 10px 18px;
-  border-radius: 7px;
+  padding: 12px 22px;
+  border-radius: 100px;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -310,9 +311,16 @@ nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
   overflow: hidden;
   height: 340px;
 }
-.hero-panel canvas { width: 100%; height: 100%; display: block; }
+.hero-panel .photo { position: absolute; inset: 0; }
+.hero-panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(18,24,38,0.94) 0%, rgba(18,24,38,0.68) 45%, rgba(18,24,38,0.32) 100%);
+}
+.hero-panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-panel-tag {
   position: absolute;
+  z-index: 3;
   left: 20px;
   bottom: 16px;
   font-size: 0.72rem;
@@ -320,6 +328,44 @@ nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-on-ink-soft);
+}
+
+/* ---------- photo slots ---------- */
+/* Real photography drops in at these src paths (see images/README.md).
+   Until a file exists, the broken image is swallowed and a quiet
+   placeholder label shows instead — never a broken-image icon. */
+
+.photo {
+  position: relative;
+  background: var(--ink-soft);
+  overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-missing-label {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-on-ink-soft);
+}
+.photo.img-missing img { display: none; }
+.photo.img-missing .photo-missing-label { display: flex; }
+
+.photo-wide {
+  aspect-ratio: 21 / 9;
+  border-radius: 12px;
+}
+.card-photo {
+  aspect-ratio: 4 / 3;
+  margin: -24px -24px 18px;
+  border-radius: 10px 10px 0 0;
 }
 
 /* ---------- marquee ---------- */

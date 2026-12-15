@@ -24,6 +24,20 @@
     el.textContent = new Date().getFullYear();
   });
 
+  // photo slots: swallow a missing file into a quiet placeholder
+  // instead of showing a broken-image icon
+  document.querySelectorAll(".photo img").forEach(function (img) {
+    function markMissing() {
+      var holder = img.closest(".photo");
+      if (holder) holder.classList.add("img-missing");
+    }
+    if (img.complete) {
+      if (img.naturalWidth === 0) markMissing();
+    } else {
+      img.addEventListener("error", markMissing);
+    }
+  });
+
   // ambient flowing-line animation for the hero panel.
   // Purely decorative motion (no axes, no numbers, no implied data reading).
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
