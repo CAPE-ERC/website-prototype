@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &mdash; CAPE Economic Research and Consulting</title>
+<meta name="description" content="Get in touch with CAPE Economic Research and Consulting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CAPE</span>
+      <span class="brand-sub">Economic Research &amp; Consulting</span>
+      <span class="proto-tag">Prototype</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="insights.html">Insights</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="contact.html">Talk to us</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="insights.html">Insights</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero" style="padding-bottom:40px;">
+    <div class="container" style="grid-template-columns:1fr;">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Tell us what you're trying to decide.</h1>
+        <p class="lede">Whether it's a specific index reading, a forecast for your own planning cycle, or a research partnership &mdash; start with the question, and we'll point you to the right practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <form>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="org">Organisation</label>
+            <input type="text" id="org" name="org" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="topic">What is this about?</label>
+            <select id="topic" name="topic">
+              <option>Policy &amp; political risk indices</option>
+              <option>Macroeconomic forecasting</option>
+              <option>Trade &amp; logistics research</option>
+              <option>Political economy &amp; governance</option>
+              <option>Applied data science / API access</option>
+              <option>Advisory &amp; technical assistance</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn-accent" type="submit">Send message</button>
+          <p style="font-size:0.8rem;color:var(--text-soft);margin-top:12px;">This is a clickable prototype &mdash; the form doesn't send yet.</p>
+        </form>
+
+        <div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Email</div>
+            <a href="mailto:hello@cape-erc.com">hello@cape-erc.com</a>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Location</div>
+            <p>Lagos, Nigeria &mdash; working with teams across African markets.</p>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">For press &amp; data requests</div>
+            <p>If you're asking for the data or code behind a specific index, say so in your message and we'll point you to the relevant open R package.</p>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Elsewhere</div>
+            <a href="https://github.com/CAPE-ERC">github.com/CAPE-ERC</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark">CAPE</span>
+        <p>Economic Research and Consulting. Indices, forecasts, and political economy research for African markets.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Site</h5>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="insights.html">Insights</a>
+      </div>
+      <div class="footer-col">
+        <h5>Research</h5>
+        <a href="services.html#indices">Our indices</a>
+        <a href="insights.html">Insights &amp; publications</a>
+        <a href="https://github.com/CAPE-ERC">Open-source methods</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="contact.html">Get in touch</a>
+        <a href="mailto:hello@cape-erc.com">hello@cape-erc.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> CAPE Economic Research and Consulting &mdash; clickable prototype for internal review.</span>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
