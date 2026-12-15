@@ -24,100 +24,77 @@
     el.textContent = new Date().getFullYear();
   });
 
-  // index/sparkline canvas renderer
-  // usage: <canvas data-spark="12,14,13,16,20,18,22,19,24,27,25,29" data-spark-color="accent"></canvas>
-  function resolveColor(name) {
-    var styles = getComputedStyle(document.documentElement);
-    var map = {
-      accent: styles.getPropertyValue("--accent").trim() || "#c47a1f",
-      ink: styles.getPropertyValue("--text").trim() || "#1a1f2b",
-      soft: styles.getPropertyValue("--text-on-ink-soft").trim() || "#b9c0d4"
-    };
-    return map[name] || map.accent;
-  }
+  // ambient flowing-line animation for the hero panel.
+  // Purely decorative motion (no axes, no numbers, no implied data reading).
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function drawSpark(canvas) {
-    var raw = canvas.getAttribute("data-spark");
-    if (!raw) return;
-    var values = raw.split(",").map(function (v) { return parseFloat(v); });
-    var colorKey = canvas.getAttribute("data-spark-color") || "accent";
-    var color = resolveColor(colorKey);
-    var gridColor = "rgba(150,150,150,0.18)";
-
-    var dpr = window.devicePixelRatio || 1;
-    var rect = canvas.getBoundingClientRect();
-    var w = Math.max(rect.width, 200);
-    var h = Math.max(rect.height, 80);
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+  function initFlow(canvas) {
     var ctx = canvas.getContext("2d");
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0;
+    var t = 0;
 
-    var min = Math.min.apply(null, values);
-    var max = Math.max.apply(null, values);
-    var range = max - min || 1;
-    var padX = 6;
-    var padY = 12;
-    var step = (w - padX * 2) / (values.length - 1);
+    var ribbons = [
+      { amp: 0.14, freq: 1.6, speed: 0.28, phase: 0,   width: 2.4, alpha: 0.9, colorVar: "--accent" },
+      { amp: 0.10, freq: 2.1, speed: 0.19, phase: 1.3, width: 1.6, alpha: 0.5, colorVar: "--text-on-ink-soft" },
+      { amp: 0.08, freq: 2.7, speed: 0.34, phase: 2.6, width: 1.4, alpha: 0.32, colorVar: "--text-on-ink-soft" }
+    ];
 
-    function point(i) {
-      var x = padX + i * step;
-      var y = padY + (h - padY * 2) * (1 - (values[i] - min) / range);
-      return [x, y];
+    function resize() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // baseline grid
-    ctx.strokeStyle = gridColor;
-    ctx.lineWidth = 1;
-    for (var g = 0; g < 3; g++) {
-      var gy = padY + ((h - padY * 2) / 2) * g;
-      ctx.beginPath();
-      ctx.moveTo(0, gy);
-      ctx.lineTo(w, gy);
-      ctx.stroke();
+    function colorOf(varName, alpha) {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (v.indexOf("#") === 0 && v.length === 7) {
+        var r = parseInt(v.slice(1, 3), 16);
+        var g = parseInt(v.slice(3, 5), 16);
+        var b = parseInt(v.slice(5, 7), 16);
+        return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+      }
+      return v || "rgba(241,239,232," + alpha + ")";
     }
 
-    // area fill
-    ctx.beginPath();
-    var p0 = point(0);
-    ctx.moveTo(p0[0], p0[1]);
-    for (var i = 1; i < values.length; i++) {
-      var p = point(i);
-      ctx.lineTo(p[0], p[1]);
+    function drawFrame() {
+      ctx.clearRect(0, 0, w, h);
+      ribbons.forEach(function (r) {
+        ctx.beginPath();
+        var baseline = h * 0.55;
+        for (var x = 0; x <= w; x += 4) {
+          var nx = x / w;
+          var y = baseline + Math.sin(nx * Math.PI * r.freq + t * r.speed + r.phase) * (h * r.amp);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.lineWidth = r.width;
+        ctx.strokeStyle = colorOf(r.colorVar, r.alpha);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
     }
-    ctx.lineTo(point(values.length - 1)[0], h - padY);
-    ctx.lineTo(p0[0], h - padY);
-    ctx.closePath();
-    ctx.fillStyle = color + "22";
-    ctx.fill();
 
-    // line
-    ctx.beginPath();
-    ctx.moveTo(p0[0], p0[1]);
-    for (var j = 1; j < values.length; j++) {
-      var pj = point(j);
-      ctx.lineTo(pj[0], pj[1]);
+    resize();
+    window.addEventListener("resize", debounce(function () { resize(); drawFrame(); }, 150));
+
+    if (reduceMotion) {
+      drawFrame();
+      return;
     }
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = color;
-    ctx.lineJoin = "round";
-    ctx.stroke();
 
-    // endpoint dot
-    var last = point(values.length - 1);
-    ctx.beginPath();
-    ctx.arc(last[0], last[1], 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
+    function loop() {
+      t += 0.012;
+      drawFrame();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
 
-  function renderAllSparks() {
-    document.querySelectorAll("canvas[data-spark]").forEach(drawSpark);
-  }
-
-  renderAllSparks();
-  window.addEventListener("resize", debounce(renderAllSparks, 150));
+  document.querySelectorAll("canvas[data-flow]").forEach(initFlow);
 
   function debounce(fn, wait) {
     var t;

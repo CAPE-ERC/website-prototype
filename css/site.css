@@ -303,34 +303,58 @@ nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 }
 
 .hero-panel {
+  position: relative;
   background: var(--ink-soft);
   border: 1px solid rgba(241,239,232,0.12);
   border-radius: 10px;
-  padding: 22px 22px 18px;
+  overflow: hidden;
+  height: 340px;
 }
-.hero-panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 10px;
-  gap: 10px;
-}
-.hero-panel-title {
-  font-size: 0.82rem;
+.hero-panel canvas { width: 100%; height: 100%; display: block; }
+.hero-panel-tag {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--text-on-ink);
-}
-.hero-panel-reading {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-.hero-panel canvas { width: 100%; height: 110px; display: block; }
-.hero-panel-caption {
-  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-on-ink-soft);
-  margin-top: 8px;
+}
+
+/* ---------- marquee ---------- */
+
+.marquee-section {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.marquee-section .eyebrow { margin-bottom: 16px; }
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  align-items: baseline;
+  gap: 44px;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 
 /* ---------- stat band ---------- */
@@ -419,7 +443,7 @@ section { padding: 72px 0; }
   border-bottom: 1px solid var(--accent);
 }
 
-/* featured index panel */
+/* feature split layout (used on about/services detail blocks) */
 
 .feature-split {
   display: grid;
@@ -428,37 +452,6 @@ section { padding: 72px 0; }
   align-items: center;
 }
 @media (max-width: 860px) { .feature-split { grid-template-columns: 1fr; } }
-
-.chart-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--shadow);
-}
-.chart-card canvas { width: 100%; height: 180px; display: block; }
-.chart-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-.chart-card-reading {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-variant-numeric: tabular-nums;
-}
-.chart-card-delta { font-size: 0.82rem; font-weight: 600; }
-.chart-card-delta.up { color: #a8660f; }
-.chart-card-delta.down { color: #3f7a5e; }
-.chart-card-foot {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: var(--text-soft);
-  margin-top: 6px;
-}
 
 /* insights list */
 
@@ -489,44 +482,6 @@ section { padding: 72px 0; }
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
-
-/* methodology steps */
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  counter-reset: step;
-}
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-.step { position: relative; padding-left: 0; }
-.step-no {
-  font-family: var(--font-display);
-  font-size: 2.1rem;
-  color: var(--accent);
-  display: block;
-  margin-bottom: 10px;
-}
-.step h4 { font-size: 1.02rem; margin-bottom: 6px; }
-.step p { font-size: 0.92rem; color: var(--text-soft); }
-
-/* quote / testimonial */
-
-.quote {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-style: italic;
-  line-height: 1.45;
-  max-width: 48ch;
-}
-.quote-attr {
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: 0.86rem;
-  color: var(--text-soft);
-  margin-top: 16px;
-}
-.section-ink .quote-attr { color: var(--text-on-ink-soft); }
 
 /* cta band */
 
